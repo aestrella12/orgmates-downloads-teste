@@ -1,0 +1,151 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Baixar o OrgMates</title>
+<meta name="description" content="Baixe o OrgMates para Mac. O Windows chega em breve.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&display=swap" rel="stylesheet">
+<!-- Página de download do OrgMates (2026-11-28). Lê latest.json ao lado: cada plataforma
+     tem a sua entrada, escrita pelo publicador dela (scripts/orgmates_publicar.sh no Mac;
+     o publicador do Windows acrescenta "windows"). Sem JavaScript, o link leva às releases. -->
+<style>
+  :root {
+    --canvas: #fffcfa; --panel: #ffffff; --band: #f7f2ed; --ink: #252522;
+    --muted: #6c6a65; --rule: #efe6dc; --forest: #246c56; --forest-hover: #1b5342;
+    --forest-tint: #e7f1ec; --orange: #ed5a31; --peach: #f7e3d4;
+    --shadow: rgba(0,0,0,.06) 0 0 0 1px, rgba(15,23,42,.04) 0 12px 28px 0;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --canvas: #171715; --panel: #201f1d; --band: #1c1b19; --ink: #f2efe9;
+      --muted: #a8a49c; --rule: #33312d; --forest: #4fae8d; --forest-hover: #66c4a2;
+      --forest-tint: #1f3029; --orange: #ff7a52; --peach: #3a2a22;
+      --shadow: rgba(255,255,255,.06) 0 0 0 1px, rgba(0,0,0,.4) 0 12px 28px 0;
+    }
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--canvas); color: var(--ink);
+         font-family: "Geist", system-ui, -apple-system, "Segoe UI", sans-serif;
+         line-height: 1.55; -webkit-font-smoothing: antialiased; }
+  .wrap { max-width: 980px; margin: 0 auto; padding: 0 16px; }
+  header { padding: 28px 0 8px; display: flex; align-items: center; gap: 10px; }
+  .mark { width: 30px; height: 30px; border-radius: 8px; background: var(--forest);
+          display: grid; place-items: center; color: #fff; font-weight: 700; font-size: 15px; }
+  header b { font-size: 18px; letter-spacing: -.01em; }
+  header a { margin-left: auto; color: var(--muted); text-decoration: none; font-size: 14px; }
+  header a:hover { color: var(--ink); }
+  h1 { font-size: clamp(30px, 5vw, 44px); line-height: 1.1; letter-spacing: -.025em;
+       margin: 36px 0 10px; font-weight: 700; }
+  .lead { color: var(--muted); font-size: 18px; max-width: 620px; margin: 0 0 34px; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 18px; }
+  .card { background: var(--panel); border-radius: 16px; box-shadow: var(--shadow);
+          padding: 24px; display: flex; flex-direction: column; gap: 12px; min-width: 0; }
+  .card h2 { margin: 0; font-size: 21px; letter-spacing: -.01em; display: flex; gap: 10px; align-items: center; }
+  .tag { font-size: 12px; font-weight: 600; padding: 2px 8px; border-radius: 99px;
+         background: var(--forest-tint); color: var(--forest); }
+  .tag.soon { background: var(--peach); color: var(--orange); }
+  .meta { color: var(--muted); font-size: 14px; margin: 0; }
+  .btn { display: inline-flex; justify-content: center; align-items: center; gap: 8px;
+         background: var(--forest); color: #fff; text-decoration: none; font-weight: 600;
+         padding: 13px 18px; border-radius: 10px; font-size: 16px; margin-top: 4px; }
+  .btn:hover { background: var(--forest-hover); }
+  .btn[aria-disabled="true"] { background: var(--rule); color: var(--muted); pointer-events: none; }
+  details { font-size: 13px; color: var(--muted); }
+  details code { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 12px;
+                 word-break: break-all; display: block; margin-top: 6px; color: var(--ink); }
+  section { margin: 46px 0; }
+  section h3 { font-size: 20px; margin: 0 0 14px; letter-spacing: -.01em; }
+  ol.steps { list-style: none; counter-reset: s; padding: 0; margin: 0; display: grid; gap: 12px; }
+  ol.steps li { counter-increment: s; background: var(--band); border-radius: 12px;
+                padding: 14px 16px 14px 54px; position: relative; }
+  ol.steps li::before { content: counter(s); position: absolute; left: 16px; top: 13px;
+                        width: 26px; height: 26px; border-radius: 50%; background: var(--forest);
+                        color: #fff; font-weight: 700; font-size: 14px; display: grid; place-items: center; }
+  .note { border-left: 3px solid var(--forest); padding: 4px 0 4px 14px; color: var(--muted); }
+  footer { border-top: 1px solid var(--rule); padding: 22px 0 40px; color: var(--muted); font-size: 13px; }
+  footer a { color: var(--muted); }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="mark" aria-hidden="true">O</div><b>OrgMates</b>
+    <a href="https://orgmates.com">orgmates.com</a>
+  </header>
+
+  <h1>Baixar o OrgMates</h1>
+  <p class="lead">Sua equipe de IA, no seu computador. Instale uma vez: as versões novas chegam sozinhas.</p>
+
+  <div class="grid">
+    <article class="card" id="mac">
+      <h2>Mac <span class="tag" id="mac-tag">Beta</span></h2>
+      <p class="meta" id="mac-meta">Apple Silicon (M1 ou mais novo), macOS 13 ou mais novo.</p>
+      <a class="btn" id="mac-btn" href="https://github.com/aestrella12/orgmates-downloads/releases">Baixar para Mac</a>
+      <details id="mac-sum" hidden><summary>Conferir o arquivo (SHA-256)</summary><code id="mac-sha"></code></details>
+    </article>
+    <article class="card" id="windows">
+      <h2>Windows <span class="tag soon" id="win-tag">Em breve</span></h2>
+      <p class="meta" id="win-meta">Windows 10 e 11, 64 bits.</p>
+      <a class="btn" id="win-btn" href="#" aria-disabled="true">Ainda não disponível</a>
+      <details id="win-sum" hidden><summary>Conferir o arquivo (SHA-256)</summary><code id="win-sha"></code></details>
+    </article>
+  </div>
+
+  <section>
+    <h3>Como instalar no Mac</h3>
+    <ol class="steps">
+      <li>Abra o arquivo <b>OrgMates</b> que você baixou (termina em <code>.dmg</code>).</li>
+      <li>Arraste o ícone do OrgMates para a pasta <b>Aplicativos</b>.</li>
+      <li>Abra o OrgMates pela pasta Aplicativos. Na primeira vez o Mac confirma que o app veio da internet: clique em <b>Abrir</b>.</li>
+      <li>O assistente pede uma senha para o seu escritório e apresenta o BOT de TI, que ajuda a ligar sua primeira IA.</li>
+    </ol>
+  </section>
+
+  <section>
+    <h3>Atualizações</h3>
+    <p class="note">O OrgMates procura versões novas sozinho, a cada poucas horas. Quando encontra, baixa e instala ao fechar o app, guardando antes uma cópia dos seus dados. Cada atualização é assinada; o app recusa qualquer arquivo que não seja nosso.</p>
+  </section>
+
+  <section>
+    <h3>Versão beta</h3>
+    <p class="note">Enquanto estiver abaixo da versão 1.0, o OrgMates é um teste aberto: não pede cadastro e cada versão funciona por 60 dias a partir da data em que foi feita. As atualizações renovam esse prazo.</p>
+  </section>
+
+  <footer>
+    © AI Brains Labs LLC · <a href="https://github.com/aestrella12/orgmates-downloads/releases">Todas as versões</a>
+  </footer>
+</div>
+<script>
+(function () {
+  function size(n) { return (n / 1048576).toFixed(0) + " MB"; }
+  function day(iso) {
+    try { return new Date(iso).toLocaleDateString("pt-BR", { day: "numeric", month: "long", year: "numeric" }); }
+    catch (e) { return ""; }
+  }
+  function fill(p, d) {
+    if (!d || !d.url) return;
+    var btn = document.getElementById(p + "-btn");
+    btn.href = d.url;
+    btn.removeAttribute("aria-disabled");
+    btn.textContent = "Baixar para " + (p === "mac" ? "Mac" : "Windows") + " · " + d.version;
+    var tag = document.getElementById(p + "-tag");
+    tag.textContent = /^0\./.test(d.version) ? "Beta" : "Estável";
+    tag.className = "tag";
+    var meta = [d.requires, size(d.size), d.published_at ? "publicada em " + day(d.published_at) : ""];
+    document.getElementById(p + "-meta").textContent = meta.filter(Boolean).join(" · ");
+    if (d.sha256) {
+      document.getElementById(p + "-sha").textContent = d.sha256;
+      document.getElementById(p + "-sum").hidden = false;
+    }
+  }
+  fetch("latest.json", { cache: "no-store" })
+    .then(function (r) { return r.ok ? r.json() : {}; })
+    .then(function (j) { fill("mac", j.macos); fill("win", j.windows); })
+    .catch(function () {});
+})();
+</script>
+</body>
+</html>
